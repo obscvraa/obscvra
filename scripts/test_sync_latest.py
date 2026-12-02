@@ -1,5 +1,5 @@
 import unittest
-from sync_latest import START, END, render, update
+from sync_latest import START, END, ROOT, PROJECT, render, update
 
 
 class LatestFeedTests(unittest.TestCase):
@@ -8,6 +8,12 @@ class LatestFeedTests(unittest.TestCase):
 
     def test_escapes_title(self):
         self.assertIn('SOC &amp; &lt;analysis&gt;', render(self.feed))
+
+    def test_canonicalizes_project_and_root(self):
+        self.assertIn(ROOT + 'notes/test/', render(self.feed, ROOT))
+        self.assertIn(PROJECT + 'notes/test/', render(self.feed, PROJECT))
+        self.feed['posts'][0]['url'] = ROOT + 'notes/test/'
+        self.assertIn(PROJECT + 'notes/test/', render(self.feed, PROJECT))
 
     def test_rejects_foreign_hosts(self):
         self.feed['posts'][0]['url'] = 'https://obscvraa.github.io.evil.example/pwn'

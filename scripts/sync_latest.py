@@ -9,22 +9,36 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
 from urllib.request import urlopen
+from urllib.error import HTTPError, URLError
 
 START = '<!-- LATEST:START -->'
 END = '<!-- LATEST:END -->'
-FEED = 'https://obscvraa.github.io/obscvra.github.io/latest.json'
+ROOT = 'https://obscvraa.github.io/'
+PROJECT = ROOT + 'obscvra.github.io/'
+FEED = ROOT + 'latest.json'
+LEGACY_FEED = PROJECT + 'latest.json'
 
 
-def render(feed: dict) -> str:
+def portfolio_url(url: str, base: str) -> str:
+    """Canonicalize an internal portfolio URL for the currently published site."""
+    parsed = urlparse(url)
+    if parsed.scheme != 'https' or parsed.hostname != 'obscvraa.github.io' or parsed.username or parsed.password or parsed.port:
+        raise ValueError('Post URL must use the public portfolio HTTPS host.')
+    path = parsed.path.lstrip('/')
+    if path.startswith('obscvra.github.io/'):
+        path = path[len('obscvra.github.io/'):]
+    if not path.startswith('notes/') or '..' in path.split('/'):
+        raise ValueError('Unexpected post path.')
+    return base + path
+
+
+def render(feed: dict, base: str = ROOT) -> str:
     posts = feed.get('posts')
     if not isinstance(posts, list) or not posts:
         raise ValueError('The published feed must contain at least one post.')
     rows = []
     for post in posts[:3]:
-        url = str(post['url'])
-        parsed = urlparse(url)
-        if parsed.scheme != 'https' or parsed.hostname != 'obscvraa.github.io' or parsed.username or parsed.password or parsed.port:
-            raise ValueError('Post URL must use the public portfolio HTTPS host.')
+        url = portfolio_url(str(post['url']), base)
         when = date.fromisoformat(str(post['date'])).strftime('%d.%m.%Y')
         title = html.escape(str(post['title']), quote=True)
         category = html.escape(str(post.get('category') or 'Notas'), quote=True)
@@ -45,13 +59,27 @@ def main() -> int:
     parser.add_argument('--feed', default=FEED, help='Published JSON endpoint or local JSON fixture')
     parser.add_argument('--readme', type=Path, default=Path(__file__).resolve().parents[1] / 'README.md')
     args = parser.parse_args()
+    base = ROOT
     if args.feed.startswith('https://'):
-        with urlopen(args.feed, timeout=20) as response:
-            feed = json.load(response)
+        candidates = (FEED, LEGACY_FEED) if args.feed == FEED else (args.feed,)
+        for endpoint in candidates:
+            try:
+                with urlopen(endpoint, timeout=20) as response:
+                    feed = json.load(response)
+                base = PROJECT if endpoint == LEGACY_FEED else ROOT
+                render(feed, base)
+                break
+            except (HTTPError, URLError, ValueError, KeyError, TypeError):
+                if endpoint == candidates[-1]:
+                    raise
     else:
         feed = json.loads(Path(args.feed).read_text(encoding='utf-8'))
+        if feed.get('site') == PROJECT:
+            base = PROJECT
     old = args.readme.read_text(encoding='utf-8')
-    new = update(old, render(feed))
+    # Update both the latest table and static portfolio links when the root goes live.
+    migrated = re.sub(r'https://obscvraa\.github\.io/(?:obscvra\.github\.io/)?', base, old)
+    new = update(migrated, render(feed, base))
     if old != new:
         args.readme.write_text(new, encoding='utf-8')
         print('Updated latest posts from published site.')

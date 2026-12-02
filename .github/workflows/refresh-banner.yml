@@ -1,9 +1,10 @@
-# Generate the banner automatically with the account's public GitHub avatar.
+# Generate the banner automatically with the account's local OBSCVЯA artwork.
 name: Refresh profile banner
 on:
   push:
     paths:
       - 'scripts/build_banner.py'
+      - 'assets/images/brand/banner.jpg'
       - '.github/workflows/refresh-banner.yml'
   workflow_dispatch:
 permissions:
@@ -18,7 +19,7 @@ jobs:
           python-version: '3.12'
       - name: Install image dependency
         run: python -m pip install 'Pillow==11.3.0'
-      - name: Generate banner with public GitHub avatar
+      - name: Generate banner with local OBSCVЯA artwork
         run: python scripts/build_banner.py
       - name: Commit generated banner when changed
         run: |
@@ -26,5 +27,5 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'style: refresh banner with GitHub avatar'
+          git commit -m 'style: refresh banner with local OBSCVЯA artwork'
           git push
