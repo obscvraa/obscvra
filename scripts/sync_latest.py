@@ -12,7 +12,7 @@ from urllib.request import urlopen
 
 START = '<!-- LATEST:START -->'
 END = '<!-- LATEST:END -->'
-FEED = 'https://redp4w.github.io/latest.json'
+FEED = 'https://obscvraa.github.io/latest.json'
 
 
 def render(feed: dict) -> str:
@@ -23,7 +23,7 @@ def render(feed: dict) -> str:
     for post in posts[:3]:
         url = str(post['url'])
         parsed = urlparse(url)
-        if parsed.scheme != 'https' or parsed.hostname != 'redp4w.github.io' or parsed.username or parsed.password or parsed.port:
+        if parsed.scheme != 'https' or parsed.hostname != 'obscvraa.github.io' or parsed.username or parsed.password or parsed.port:
             raise ValueError('Post URL must use the public portfolio HTTPS host.')
         when = date.fromisoformat(str(post['date'])).strftime('%d.%m.%Y')
         title = html.escape(str(post['title']), quote=True)

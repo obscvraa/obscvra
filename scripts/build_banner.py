@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create a self-contained PNG banner using the public redp4w GitHub avatar.
+"""Create a self-contained PNG banner using the public obscvraa GitHub avatar.
 
 The avatar is embedded, so GitHub need not fetch an image inside an SVG.
 Edit the PALETTE, text labels and watermark opacity to maintain the design.
@@ -12,8 +12,8 @@ from PIL import Image, ImageDraw, ImageFont
 OUT = Path(__file__).resolve().parents[1] / "assets" / "hero.png"
 AVATAR_URL = "https://avatars.githubusercontent.com/u/168608062?v=4&s=400"
 SIZE = (1120, 265)
-BG, GRID, GREEN, RED = "#0b191a", "#244137", "#b0ff69", "#ff5b6e"
-CYAN, TEXT, MUTED = "#70e0d7", "#edfff4", "#9cbeb1"
+BG, GRID, GREEN, RED = "#0a080b", "#38232b", "#ff4058", "#ff1838"
+CYAN, TEXT, MUTED = "#ff8998", "#f0e8eb", "#b6a5ad"
 
 
 def font(size, bold=False):
@@ -25,7 +25,7 @@ def font(size, bold=False):
 
 
 def main():
-    request = Request(AVATAR_URL, headers={"User-Agent": "redp4w-banner"})
+    request = Request(AVATAR_URL, headers={"User-Agent": "obscvraa-banner"})
     with urlopen(request, timeout=30) as response:
         data = response.read(2_000_001)
         content_type = response.headers.get_content_type()
@@ -37,7 +37,7 @@ def main():
     # This avoids opaque grid strokes and preserves the dark background.
     grid_layer = Image.new("RGBA", SIZE, (0, 0, 0, 0))
     grid_draw = ImageDraw.Draw(grid_layer)
-    grid_color = (36, 65, 55, 31)  # ~12% opacity; never more than 15%
+    grid_color = (56, 35, 43, 31)  # ~12% opacity; never more than 15%
     for x in range(0, SIZE[0], 25):
         grid_draw.line((x, 0, x, SIZE[1]), fill=grid_color, width=1)
     for y in range(0, SIZE[1], 25):
@@ -59,21 +59,21 @@ def main():
     avatar.putalpha(alpha)
     image.alpha_composite(avatar, (824, 12))
 
-    # Terminal header and split-color alias: red in white; p4w in red.
+    # Terminal header and new alias.
     draw = ImageDraw.Draw(image)
-    draw.line((34, 52, 1086, 52), fill="#34554b", width=1)
-    for x, c in [(53, GREEN), (73, CYAN), (93, "#416456")]:
+    draw.line((34, 52, 1086, 52), fill="#38232b", width=1)
+    for x, c in [(53, GREEN), (73, CYAN), (93, "#66404d")]:
         draw.ellipse((x-5, 23, x+5, 33), fill=c)
-    draw.text((119, 21), "~/redp4w/security-notes", font=font(13), fill=MUTED)
+    draw.text((119, 21), "~/obscvra/notes", font=font(13), fill=MUTED)
     heading = font(49, bold=True)
     x, y = 49, 74
-    for part, color in [(">_ ", GREEN), ("red", TEXT), ("p4w", RED)]:
+    for part, color in [(">_ ", GREEN), ("OBSCVЯA", TEXT)]:
         draw.text((x, y), part, font=heading, fill=color)
         x += draw.textlength(part, font=heading)
     draw.rounded_rectangle((50, 134, 480, 137), radius=1, fill=GREEN)
     draw.text((52, 150), "SECURITY FIELD NOTES", font=font(20), fill=TEXT)
-    draw.text((52, 184), "BLUE TEAM / OFFENSIVE LEARNING / RESEARCH", font=font(14), fill=MUTED)
-    draw.text((52, 225), "$ learn --investigate --document --defend", font=font(13), fill=CYAN)
+    draw.text((52, 184), "SOLVE ET COAGULA", font=font(14), fill=MUTED)
+    draw.text((52, 225), "[ PUBLIC LOG ]", font=font(13), fill=CYAN)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     image.convert("RGB").save(OUT, "PNG", optimize=True)
     print(f"Updated {OUT.name}: {OUT.stat().st_size} bytes")

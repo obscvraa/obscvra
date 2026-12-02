@@ -4,13 +4,13 @@ from sync_latest import START, END, render, update
 
 class LatestFeedTests(unittest.TestCase):
     def setUp(self):
-        self.feed = {'posts': [{'date': '2026-09-27', 'title': 'SOC & <analysis>', 'category': 'TryHackMe', 'url': 'https://redp4w.github.io/notes/test/'}]}
+        self.feed = {'posts': [{'date': '2026-09-27', 'title': 'SOC & <analysis>', 'category': 'TryHackMe', 'url': 'https://obscvraa.github.io/notes/test/'}]}
 
     def test_escapes_title(self):
         self.assertIn('SOC &amp; &lt;analysis&gt;', render(self.feed))
 
     def test_rejects_foreign_hosts(self):
-        self.feed['posts'][0]['url'] = 'https://redp4w.github.io.evil.example/pwn'
+        self.feed['posts'][0]['url'] = 'https://obscvraa.github.io.evil.example/pwn'
         with self.assertRaises(ValueError):
             render(self.feed)
 

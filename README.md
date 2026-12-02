@@ -1,26 +1,30 @@
 <div align="center">
-  <img src="assets/hero.png" width="100%" alt="redp4w — security field notes">
-  <br><br>
-  <a href="https://redp4w.github.io/">Portfólio</a> &nbsp;·&nbsp;
+  <img src="assets/mascot.svg" width="125" alt="Mascote OBSCVЯA">
+  <h1>OBSCVЯA</h1>
+  <p><code>SOLVE ET COAGULA</code></p>
+  <p>Security field notes [ public log ]</p>
+  <a href="https://obscvraa.github.io/">Portfólio</a> &nbsp;·&nbsp;
   <a href="https://tryhackme.com/p/probablyacat">TryHackMe</a> &nbsp;·&nbsp;
   <a href="https://www.credly.com/users/jeh-ferreira">Certificações</a>
 </div>
 
 ## Quem sou
 
-Tecnólogo em Segurança da Informação, entusiasta de tecnologia. Compartilho aqui meus estudos, writeups e walkthroughs sobre segurança ofensiva, SOC, redes e sistemas.
+Tecnólogo em Segurança da Informação. Uso este espaço para registrar o que aprendo e reunir referências para consultar durante os estudos.
+
+**Writeups:** minhas anotações e experiências em laboratórios, escritas por mim. **Guias:** material de consulta que desenvolvo com apoio de IA e pesquisa, para revisitar conceitos, técnicas e comandos.
 
 ## Últimas publicações
 
 <!-- LATEST:START -->
 <table>
-<tr><td><code>30.11.2026</code></td><td><a href="https://redp4w.github.io/notes/injectics-sqli-stacked-ssti-twig-rce/"><strong>Injectics — SQL Injection, Stacked SQLi e SSTI no Twig</strong></a><br><sub>writeup · publicação no portfólio</sub></td></tr>
-<tr><td><code>20.11.2026</code></td><td><a href="https://redp4w.github.io/notes/seguranca-em-ia-llms-supply-chain-prompt-injection/"><strong>Guia: Segurança em LLMs</strong></a><br><sub>guia · publicação no portfólio</sub></td></tr>
-<tr><td><code>14.11.2026</code></td><td><a href="https://redp4w.github.io/notes/operation-promotion-sqli-idor-rce-bcrypt-sudo-find/"><strong>Operation Promotion — SQLi, IDOR, Command Injection e sudo find até root</strong></a><br><sub>walkthrough · publicação no portfólio</sub></td></tr>
+<tr><td><code>30.11.2026</code></td><td><a href="https://obscvraa.github.io/notes/injectics-sqli-stacked-ssti-twig-rce/"><strong>Injectics — SQL Injection, Stacked SQLi e SSTI no Twig</strong></a><br><sub>writeup · publicação no portfólio</sub></td></tr>
+<tr><td><code>20.11.2026</code></td><td><a href="https://obscvraa.github.io/notes/seguranca-em-ia-llms-supply-chain-prompt-injection/"><strong>Guia: Segurança em LLMs</strong></a><br><sub>guia · publicação no portfólio</sub></td></tr>
+<tr><td><code>14.11.2026</code></td><td><a href="https://obscvraa.github.io/notes/operation-promotion-sqli-idor-rce-bcrypt-sudo-find/"><strong>Operation Promotion — SQLi, IDOR, Command Injection e sudo find até root</strong></a><br><sub>walkthrough · publicação no portfólio</sub></td></tr>
 </table>
 <!-- LATEST:END -->
 
-[Ver todas as publicações ↗](https://redp4w.github.io/arquivo/)
+[Ver todas as publicações ↗](https://obscvraa.github.io/arquivo/)
 
 ## Skills
 
@@ -78,9 +82,9 @@ Prompt injection · Jailbreaks · Testes de segurança em aplicações com LLMs 
 
 ## Labs e guias selecionados
 
-- **Exploração web / Linux:** [Operation Promotion](https://redp4w.github.io/notes/operation-promotion-sqli-idor-rce-bcrypt-sudo-find/) · [Operation Coldstart](https://redp4w.github.io/notes/operation-coldstart-ssrf-tar-wildcard-cron-root/) · [Silent Monitor](https://redp4w.github.io/notes/silent-monitor-sqli-command-injection-keepass-root/)
-- **Reconhecimento / Active Directory:** [NexusCorp](https://redp4w.github.io/notes/nexuscorp-do-recon-ao-root/) · [AD: Authenticated Enumeration](https://redp4w.github.io/notes/ad-authenticated-enumeration/)
-- **Segurança de IA:** [Guia: Segurança em LLMs](https://redp4w.github.io/notes/seguranca-em-ia-llms-supply-chain-prompt-injection/)
+- **Exploração web / Linux:** [Operation Promotion](https://obscvraa.github.io/notes/operation-promotion-sqli-idor-rce-bcrypt-sudo-find/) · [Operation Coldstart](https://obscvraa.github.io/notes/operation-coldstart-ssrf-tar-wildcard-cron-root/) · [Silent Monitor](https://obscvraa.github.io/notes/silent-monitor-sqli-command-injection-keepass-root/)
+- **Reconhecimento / Active Directory:** [NexusCorp](https://obscvraa.github.io/notes/nexuscorp-do-recon-ao-root/) · [AD: Authenticated Enumeration](https://obscvraa.github.io/notes/ad-authenticated-enumeration/)
+- **Segurança de IA:** [Guia: Segurança em LLMs](https://obscvraa.github.io/notes/seguranca-em-ia-llms-supply-chain-prompt-injection/)
 
 ## Certificados
 
