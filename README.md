@@ -3,7 +3,7 @@
   <h1>OBSCVЯA</h1>
   <p><code>SOLVE ET COAGULA</code></p>
   <p>Security field notes [ public log ]</p>
-  <a href="https://obscvraa.github.io/">Portfólio</a> &nbsp;·&nbsp;
+  <a href="https://obscvraa.github.io/obscvra.github.io/">Portfólio</a> &nbsp;·&nbsp;
   <a href="https://tryhackme.com/p/probablyacat">TryHackMe</a> &nbsp;·&nbsp;
   <a href="https://www.credly.com/users/jeh-ferreira">Certificações</a>
 </div>
@@ -18,13 +18,13 @@ Tecnólogo em Segurança da Informação. Uso este espaço para registrar o que 
 
 <!-- LATEST:START -->
 <table>
-<tr><td><code>30.11.2026</code></td><td><a href="https://obscvraa.github.io/notes/injectics-sqli-stacked-ssti-twig-rce/"><strong>Injectics — SQL Injection, Stacked SQLi e SSTI no Twig</strong></a><br><sub>writeup · publicação no portfólio</sub></td></tr>
-<tr><td><code>20.11.2026</code></td><td><a href="https://obscvraa.github.io/notes/seguranca-em-ia-llms-supply-chain-prompt-injection/"><strong>Guia: Segurança em LLMs</strong></a><br><sub>guia · publicação no portfólio</sub></td></tr>
-<tr><td><code>14.11.2026</code></td><td><a href="https://obscvraa.github.io/notes/operation-promotion-sqli-idor-rce-bcrypt-sudo-find/"><strong>Operation Promotion — SQLi, IDOR, Command Injection e sudo find até root</strong></a><br><sub>walkthrough · publicação no portfólio</sub></td></tr>
+<tr><td><code>30.11.2026</code></td><td><a href="https://obscvraa.github.io/obscvra.github.io/notes/injectics-sqli-stacked-ssti-twig-rce/"><strong>Injectics — SQL Injection, Stacked SQLi e SSTI no Twig</strong></a><br><sub>writeup · publicação no portfólio</sub></td></tr>
+<tr><td><code>20.11.2026</code></td><td><a href="https://obscvraa.github.io/obscvra.github.io/notes/seguranca-em-ia-llms-supply-chain-prompt-injection/"><strong>Guia: Segurança em LLMs</strong></a><br><sub>guia · publicação no portfólio</sub></td></tr>
+<tr><td><code>14.11.2026</code></td><td><a href="https://obscvraa.github.io/obscvra.github.io/notes/operation-promotion-sqli-idor-rce-bcrypt-sudo-find/"><strong>Operation Promotion — SQLi, IDOR, Command Injection e sudo find até root</strong></a><br><sub>walkthrough · publicação no portfólio</sub></td></tr>
 </table>
 <!-- LATEST:END -->
 
-[Ver todas as publicações ↗](https://obscvraa.github.io/arquivo/)
+[Ver todas as publicações ↗](https://obscvraa.github.io/obscvra.github.io/arquivo/)
 
 ## Skills
 
@@ -82,9 +82,9 @@ Prompt injection · Jailbreaks · Testes de segurança em aplicações com LLMs 
 
 ## Labs e guias selecionados
 
-- **Exploração web / Linux:** [Operation Promotion](https://obscvraa.github.io/notes/operation-promotion-sqli-idor-rce-bcrypt-sudo-find/) · [Operation Coldstart](https://obscvraa.github.io/notes/operation-coldstart-ssrf-tar-wildcard-cron-root/) · [Silent Monitor](https://obscvraa.github.io/notes/silent-monitor-sqli-command-injection-keepass-root/)
-- **Reconhecimento / Active Directory:** [NexusCorp](https://obscvraa.github.io/notes/nexuscorp-do-recon-ao-root/) · [AD: Authenticated Enumeration](https://obscvraa.github.io/notes/ad-authenticated-enumeration/)
-- **Segurança de IA:** [Guia: Segurança em LLMs](https://obscvraa.github.io/notes/seguranca-em-ia-llms-supply-chain-prompt-injection/)
+- **Exploração web / Linux:** [Operation Promotion](https://obscvraa.github.io/obscvra.github.io/notes/operation-promotion-sqli-idor-rce-bcrypt-sudo-find/) · [Operation Coldstart](https://obscvraa.github.io/obscvra.github.io/notes/operation-coldstart-ssrf-tar-wildcard-cron-root/) · [Silent Monitor](https://obscvraa.github.io/obscvra.github.io/notes/silent-monitor-sqli-command-injection-keepass-root/)
+- **Reconhecimento / Active Directory:** [NexusCorp](https://obscvraa.github.io/obscvra.github.io/notes/nexuscorp-do-recon-ao-root/) · [AD: Authenticated Enumeration](https://obscvraa.github.io/obscvra.github.io/notes/ad-authenticated-enumeration/)
+- **Segurança de IA:** [Guia: Segurança em LLMs](https://obscvraa.github.io/obscvra.github.io/notes/seguranca-em-ia-llms-supply-chain-prompt-injection/)
 
 ## Certificados
 

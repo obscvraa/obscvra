@@ -12,7 +12,7 @@ from urllib.request import urlopen
 
 START = '<!-- LATEST:START -->'
 END = '<!-- LATEST:END -->'
-FEED = 'https://obscvraa.github.io/latest.json'
+FEED = 'https://obscvraa.github.io/obscvra.github.io/latest.json'
 
 
 def render(feed: dict) -> str:
