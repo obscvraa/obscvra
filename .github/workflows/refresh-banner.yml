@@ -4,7 +4,7 @@ on:
   push:
     paths:
       - 'scripts/build_banner.py'
-      - 'assets/images/brand/banner.jpg'
+      - 'assets/images/brand/logo.webp'
       - '.github/workflows/refresh-banner.yml'
   workflow_dispatch:
 permissions:

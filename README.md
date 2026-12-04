@@ -1,6 +1,6 @@
 <div align="center">
-  <img src="assets/images/brand/banner.jpg" width="100%" alt="OBSCVЯA — Solve et Coagula">
-  <p>Um espaço para minhas anotações e guias.</p>
+  <img src="assets/images/brand/logo.webp" width="440" alt="OBSCVЯA">
+  <p><code>SOLVE ET COAGULA</code></p>
   <a href="https://obscvraa.github.io/">Portfólio</a> &nbsp;·&nbsp;
   <a href="https://tryhackme.com/p/probablyacat">TryHackMe</a> &nbsp;·&nbsp;
   <a href="https://www.credly.com/users/jeh-ferreira">Certificações</a>
